@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Student Pickup & Bus Tracking System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="app-shell">
+        <section id="loginPage" class="panel login-panel active">
+            <div class="card login-card">
+                <h1>School Pickup & Bus Tracking</h1>
+                <p class="subtitle">Safe, simple, and connected school transportation.</p>
+
+                <form id="loginForm" class="login-form">
+                    <label for="role">Login as</label>
+                    <select id="role" required>
+                        <option value="parent">Parent</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="driver">Driver</option>
+                        <option value="admin">Admin</option>
+                    </select>
+
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Enter your name" required />
+
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboardPage" class="panel">
+            <header class="topbar card">
+                <div>
+                    <h2 id="dashboardTitle">Dashboard</h2>
+                    <p id="welcomeText" class="subtitle"></p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-secondary" data-role-target="parent">Parent</button>
+                    <button class="btn btn-secondary" data-role-target="teacher">Teacher</button>
+                    <button class="btn btn-secondary" data-role-target="driver">Driver</button>
+                    <button class="btn btn-secondary" data-role-target="admin">Admin</button>
+                    <button id="logoutBtn" class="btn">Logout</button>
+                </div>
+            </header>
+
+            <section id="parent" class="role-dashboard">
+                <div class="grid two-col">
+                    <article class="card">
+                        <h3>👧 Student Profile</h3>
+                        <p><strong>Name:</strong> Lina Ahmad</p>
+                        <p><strong>Class:</strong> Grade 5 - B</p>
+                        <p>
+                            <strong>Status:</strong>
+                            <span id="studentStatusBadge" class="badge waiting">Waiting</span>
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🔔 Notifications</h3>
+                        <ul class="list">
+                            <li>Bus #12 has arrived at School Gate A.</li>
+                            <li>Pickup starts at 3:15 PM today.</li>
+                            <li>Driver confirmed all students onboard.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card map-card">
+                        <h3>🗺️ Bus Tracking</h3>
+                        <div class="map-placeholder">Live Map Placeholder</div>
+                        <small>Real-time location would appear here.</small>
+                    </article>
+
+                    <article class="card">
+                        <h3>💬 Teacher Messages</h3>
+                        <div class="message">
+                            <p><strong>Ms. Sara:</strong> Lina completed her homework and had a great day.</p>
+                        </div>
+                        <div class="status-controls">
+                            <button class="btn btn-status" data-status="Waiting">Set Waiting</button>
+                            <button class="btn btn-status" data-status="On Bus">Set On Bus</button>
+                            <button class="btn btn-status" data-status="Picked Up">Set Picked Up</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="teacher" class="role-dashboard">
+                <div class="grid two-col">
+                    <article class="card">
+                        <h3>📋 Students After School</h3>
+                        <ul id="teacherStudentList" class="list student-list">
+                            <li data-student="Omar Ali">Omar Ali <span class="badge waiting">Waiting</span></li>
+                            <li data-student="Maya Noor">Maya Noor <span class="badge onbus">On Bus</span></li>
+                            <li data-student="Lina Ahmad">Lina Ahmad <span class="badge picked">Picked Up</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>✅ Update Student Status</h3>
+                        <label for="teacherStudentSelect">Student</label>
+                        <select id="teacherStudentSelect">
+                            <option>Omar Ali</option>
+                            <option>Maya Noor</option>
+                            <option>Lina Ahmad</option>
+                        </select>
+                        <div class="status-controls">
+                            <button class="btn btn-status teacher-status" data-status="Waiting">Waiting</button>
+                            <button class="btn btn-status teacher-status" data-status="On Bus">On Bus</button>
+                            <button class="btn btn-status teacher-status" data-status="Picked Up">Picked Up</button>
+                        </div>
+                        <button id="messageParentBtn" class="btn btn-primary">Message Parent</button>
+                        <p id="teacherActionText" class="hint"></p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="driver" class="role-dashboard">
+                <div class="grid three-col">
+                    <article class="card action-card">
+                        <h3>🚌 Trip Controls</h3>
+                        <button id="startTripBtn" class="btn btn-primary">Start Trip</button>
+                        <button id="sendLocationBtn" class="btn btn-secondary">Send Location</button>
+                        <button id="reportDelayBtn" class="btn btn-danger">Report Delay</button>
+                        <p id="driverStatusText" class="hint">Trip is not started yet.</p>
+                    </article>
+
+                    <article class="card">
+                        <h3>📍 Current Route</h3>
+                        <p>Route: School Gate A → Main Street → Downtown Stop</p>
+                        <div class="map-placeholder small">Route Placeholder</div>
+                    </article>
+
+                    <article class="card">
+                        <h3>🧾 Driver Notes</h3>
+                        <ul class="list">
+                            <li>Ensure all seatbelts are checked.</li>
+                            <li>Follow speed limits near school zones.</li>
+                            <li>Report any route changes immediately.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="admin" class="role-dashboard">
+                <div class="grid three-col overview-cards">
+                    <article class="card metric">
+                        <h3>👨‍🎓 Students</h3>
+                        <p class="metric-value">482</p>
+                    </article>
+                    <article class="card metric">
+                        <h3>🚌 Buses</h3>
+                        <p class="metric-value">18</p>
+                    </article>
+                    <article class="card metric">
+                        <h3>🛣️ Trips Today</h3>
+                        <p class="metric-value">36</p>
+                    </article>
+                </div>
+
+                <article class="card table-card">
+                    <h3>📊 Daily Operations</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bus ID</th>
+                                    <th>Driver</th>
+                                    <th>Route</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#12</td>
+                                    <td>Yousef Kareem</td>
+                                    <td>North Zone</td>
+                                    <td><span class="badge onbus">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#08</td>
+                                    <td>Rana Fadi</td>
+                                    <td>Downtown</td>
+                                    <td><span class="badge waiting">Awaiting Pickup</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#03</td>
+                                    <td>Khaled Omar</td>
+                                    <td>East District</td>
+                                    <td><span class="badge picked">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
